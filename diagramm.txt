@@ -1,0 +1,54 @@
+Table dim_station {
+  station_id string [pk]
+  name string
+  latitude float
+  longitude float
+}
+
+Table dim_time {
+  time_id timestamp [pk]
+  date date
+  day_of_week string
+  day_of_month int
+  week_of_year int
+  quarter int
+  month int
+  year int
+}
+
+Table dim_rider {
+  rider_id bigint [pk]
+  first_name string
+  last_name string
+  address string
+  birthday timestamp
+  account_start_date timestamp
+  account_end_date timestamp
+  is_member int
+}
+
+Table fact_trip {
+  trip_id string [pk]
+  rider_id bigint
+  rideable_type string
+  start_time_id timestamp
+  end_time_id timestamp
+  start_station_id string
+  end_station_id string
+  rider_age int
+  duration_min int
+}
+
+Table fact_payment {
+  payment_id bigint [pk]
+  date timestamp
+  rider_id bigint
+  amount float
+}
+
+Ref: fact_trip.rider_id > dim_rider.rider_id
+Ref: fact_trip.start_time_id > dim_time.time_id
+Ref: fact_trip.end_time_id > dim_time.time_id
+Ref: fact_trip.start_station_id > dim_station.station_id
+Ref: fact_trip.end_station_id > dim_station.station_id
+Ref: fact_payment.rider_id >  fact_trip.rider_id
